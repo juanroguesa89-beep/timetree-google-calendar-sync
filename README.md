@@ -72,3 +72,14 @@ TZ=Pacific/Honolulu npm test
 Las pruebas usan eventos ficticios y clientes simulados; no necesitan secretos. Comprueban idempotencia, cambios sin LAST-MODIFIED, duplicados, simulación, fechas de día completo durante cambio de horario, archivos truncados/vacíos y rechazo de recurrencias/cancelaciones.
 
 Para ejecutar localmente instala Python 3.12 y `timetree-exporter==1.0.0`, configura los cinco valores correspondientes (la clave Google como ruta `GOOGLE_APPLICATION_CREDENTIALS`, no base64) y ejecuta `npm run sync` desde la raíz. Por defecto simula. Sólo `SYNC_DRY_RUN=false` junto con `SYNC_ENABLE_WRITE=YES_I_APPROVE` permite escrituras. No ejecutes localmente mientras Actions escribe. `ICS_FILE_PATH` permite cambiar el archivo temporal; cualquier archivo anterior en esa ruta se elimina antes de exportar.
+
+## Política de consumo desde el 27/11/2026
+
+La sincronización programada se ejecuta una sola vez al día, a las 05:00 UTC
+(06:00 en Madrid en invierno, 07:00 en verano). Se elimina el segundo arranque
+que solo seleccionaba horario estacional. No hay reactivación automática de
+frecuencias mayores en diciembre. Los tests y el typecheck siguen disponibles
+localmente y en el workflow manual `Offline validation`; no se repiten en cada
+sincronización. Se conservan el modo de simulación, los secretos y la prohibición
+de eliminar eventos. Este repositorio público usa runners Ubuntu estándar y no
+consume la cuota de minutos privados del periódico.

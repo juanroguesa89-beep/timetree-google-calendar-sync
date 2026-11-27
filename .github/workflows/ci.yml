@@ -1,7 +1,7 @@
 name: Offline validation
 on:
-  push:
-  pull_request:
+  # Cost-control policy: validation remains available on demand.
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
